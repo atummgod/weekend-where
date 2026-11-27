@@ -1,0 +1,51 @@
+name: Refresh and deploy Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 04:23 Asia/Taipei.
+    - cron: "23 20 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekend-where-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read Pages settings
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Fetch, refresh and verify
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          test -n "$PAGES_URL"
+          python3 -B scripts/build.py --out dist --previous-url "$PAGES_URL"
+          python3 -B scripts/verify.py dist
+          python3 -B tests/recovery.py dist
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
