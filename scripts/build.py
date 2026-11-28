@@ -18,6 +18,7 @@ from photos import REGISTRY, picture_for, verified_photos
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "seed" / "official.json.gz"
 MIN_ROWS = {"national-event": 100, "national-spot": 1000, "taoyuan-event": 10, "taoyuan-spot": 100}
+EVENT_SOURCES = {"national-event", "taoyuan-event"}
 CITY_DISTRICTS = r"^(?:桃園市)?(桃園|中壢|平鎮|八德|楊梅|大溪|蘆竹|大園|龜山|新屋|觀音|復興|龍潭)區"
 OFFICIAL_HOSTS = {"newtaipei.travel", "www.newtaipei.travel", "travel.taipei", "www.travel.taipei", "kinmen.travel"}
 PUBLIC_TEXT = ("name", "city", "district", "address", "fee", "parking", "hours")
@@ -56,16 +57,19 @@ def public_record(item, *, pictures=()):
     return result
 
 
-def city_xml(data):
+def city_xml(data, *, event=False):
     if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
         raise ValueError("unexpected XML declaration")
     root = ElementTree.fromstring(data)
-    if root.tag != "Infos":
+    if root.tag != "Infos" or (event and any(item.tag != "Info" for item in root)):
         raise ValueError("unexpected city resource root")
+    required = {"InfoId", "Name", "TYWebsite", "Px", "Py", "Changetime"}
+    if event:
+        required.update(("Start", "End"))
     rows = []
     for item in root.findall("Info"):
         values = {child.tag: child.text or "" for child in item}
-        if not {"InfoId", "Name", "TYWebsite", "Px", "Py", "Changetime"}.issubset(values):
+        if not required.issubset(values):
             raise ValueError("missing city fields")
         raw_address = re.sub(r"^\d{3,6}[\s　]+", "", values.get("Add", "").strip())
         district = re.match(CITY_DISTRICTS, raw_address)
@@ -86,7 +90,8 @@ def safe_feed(source, content):
     if not isinstance(content, dict) or not date_time(content["success"]):
         raise ValueError("invalid successful snapshot")
     items = content["records"]
-    if not isinstance(items, list) or len(items) < MIN_ROWS[source]:
+    # A nonempty activity snapshot may already have passed expiry validation in refresh().
+    if not isinstance(items, list) or len(items) < (1 if source in EVENT_SOURCES else MIN_ROWS[source]):
         raise ValueError("feed is unexpectedly small")
     ids = set()
     for item in items:
@@ -110,7 +115,7 @@ def capture(source, *, get=get_bytes):
         kind = "Event" if source.endswith("event") else "Attraction"
         rows, published, fees = national_feed(data, kind)
     else:
-        rows, published = city_xml(data)
+        rows, published = city_xml(data, event=source == "taoyuan-event")
         fees = {}
     records = []
     for row in rows:
@@ -125,14 +130,59 @@ def capture(source, *, get=get_bytes):
     return safe_feed(source, {"success": iso(now()), "published": published, "records": records})
 
 
+def validate_event_update(source, prior, current):
+    published = date_time(current["published"])
+    observed = date_time(current["success"])
+    if published is None or published > observed:
+        raise ValueError("invalid activity publication time")
+    if prior is None:
+        if len(current["records"]) < MIN_ROWS[source]:
+            raise ValueError("initial activity snapshot is unexpectedly small")
+        return
+
+    previous_publication = date_time(prior["published"])
+    older = previous_publication is not None and published < previous_publication
+    if source == "national-event" and older:
+        raise ValueError("activity file publication regressed")
+    floor = max(MIN_ROWS[source], .55 * len(prior["records"]))
+    if len(current["records"]) >= floor and not older:
+        return
+
+    previous = {item["key"]: item for item in prior["records"]}
+    received = {item["key"]: item for item in current["records"]}
+    if previous_publication is None:
+        raise ValueError("cannot verify the prior activity publication")
+    if source == "national-event":
+        if published == previous_publication and received != previous:
+            raise ValueError("changed activity file has no newer publication time")
+        cutoff = published
+    else:
+        # The city's Changetime is per record. Dropping expired rows can lower its maximum.
+        if published <= previous_publication and any(previous.get(key) != item for key, item in received.items()):
+            raise ValueError("city activity contents changed without a later Changetime")
+        cutoff = observed
+
+    for key in previous.keys() - received.keys():
+        item = previous[key]
+        start, end = date_time(item["start"]), date_time(item["end"])
+        if start is None or end is None or start > end or end >= cutoff:
+            raise ValueError("smaller activity snapshot omitted an unexpired or undated record")
+    for key in previous.keys() & received.keys():
+        before, after = date_time(previous[key]["updated"]), date_time(received[key]["updated"])
+        if before is not None and (after is None or after < before):
+            raise ValueError("smaller activity snapshot regressed a retained record")
+
+
 def refresh(baseline, *, capture_source=capture):
     def refresh_source(source):
         prior = baseline.get(source)
         try:
             current = capture_source(source)
-            if prior and (len(current["records"]) < .55 * len(prior["records"]) or
-                          (prior.get("published") and current.get("published") and
-                           date_time(current["published"]) < date_time(prior["published"]))):
+            if source in EVENT_SOURCES:
+                validate_event_update(source, prior, current)
+            elif prior and (len(current["records"]) < .55 * len(prior["records"]) or
+                            (prior.get("published") and current.get("published") and
+                             date_time(current["published"]) < date_time(prior["published"]))):
                 raise ValueError("source unexpectedly regressed")
             return source, current, False
         except (OSError, ValueError, TypeError, KeyError, BadZipFile, ElementTree.ParseError) as error:
