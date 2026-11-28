@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,6 +13,7 @@ from xml.etree import ElementTree
 from zipfile import BadZipFile
 
 from catalog import SOURCES, combine, date_time, get_bytes, iso, national_feed, normalize, now, save_atomic
+from photos import REGISTRY, picture_for, verified_photos
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "seed" / "official.json.gz"
@@ -38,14 +40,14 @@ def official_url(value):
     return urlunsplit(("https", host, link.path, "", ""))
 
 
-def public_record(item):
+def public_record(item, *, pictures=()):
     # Free-form descriptions, raw media, contacts, and private configuration never reach the release.
     result = {key: item[key] for key in ("key", "kind", "cities", "coords", "start", "end",
                                        "status", "onlyHoliday", "categories", "updated")}
     for key in PUBLIC_TEXT:
         value = item[key]
         result[key] = value if value and len(value) <= 1200 and not CONTACT.search(value) and not REJECT.search(value) else None
-    result.update(pictures=[], url=official_url(item["url"]), sources=[
+    result.update(pictures=list(pictures), url=official_url(item["url"]), sources=[
         {"source": ref["source"], "id": ref["id"], "url": official_url(ref["url"])}
         for ref in item["sources"]
     ])
@@ -170,14 +172,17 @@ def output_release(destination, feeds, failed):
     # Reuse V1.0's merging rules. It accepts the blank descriptions during combining only.
     merged = combine({key: {"records": [dict(item, description="") for item in feed["records"]]}
                       for key, feed in feeds.items()})
-    records = [public_record(item) for item in merged]
+    photos, _ = verified_photos(ROOT / "site")
+    records = [public_record(item, pictures=picture_for(item, photos)) for item in merged]
     statuses = [
         {"id": key, "name": name, "page": page, "success": feeds[key]["success"],
          "published": feeds[key]["published"], "stale": key in failed,
          "error": "官方下載失敗，保留上次成功資料" if key in failed else None}
         for key, (name, page, _) in SOURCES.items()
     ]
-    catalog = {"updatedAt": max(feed["success"] for feed in feeds.values()), "sources": statuses, "records": records}
+    media_revision = hashlib.sha256((ROOT / "site" / REGISTRY).read_bytes()).hexdigest()[:12]
+    catalog = {"updatedAt": max(feed["success"] for feed in feeds.values()),
+               "mediaRevision": media_revision, "sources": statuses, "records": records}
     payload = {"version": 1, "feeds": feeds}
     for data in (catalog, payload):
         if REJECT.search(json.dumps(data, ensure_ascii=False)):
@@ -185,9 +190,10 @@ def output_release(destination, feeds, failed):
     shutil.copytree(ROOT / "site", destination, dirs_exist_ok=True)
     save_atomic(destination / "data" / "state.json", payload)
     save_atomic(destination / "data" / "catalog.json", catalog)
-    save_atomic(destination / "data" / "status.json", {key: catalog[key] for key in ("updatedAt", "sources")})
+    save_atomic(destination / "data" / "status.json", {key: catalog[key] for key in ("updatedAt", "mediaRevision", "sources")})
     print(json.dumps({"counts": {key: len(feed["records"]) for key, feed in feeds.items()},
-                      "merged": len(records), "retained": sorted(failed)}))
+                      "merged": len(records), "illustrated": sum(bool(row["pictures"]) for row in records),
+                      "retained": sorted(failed)}))
     return payload
 
 

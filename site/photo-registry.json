@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "id": "bitan",
+      "kind": "spot",
+      "title": "碧潭風景區",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109613"
+      ],
+      "caption": "新店碧潭水岸",
+      "author": "Ken Marshall",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bitan_Xindian_Taiwan.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 標示新店碧潭，拍攝點與景區入口相距約 700 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/bitan-86ca39caefd1-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "86ca39caefd1b03251b44ccd1a98968b841808b56aeeb8a9e502bc0199512f3b"
+      },
+      "large": {
+        "path": "assets/photos/bitan-44a7141d3313-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "44a7141d3313638cd1902a774725ecc8584205c996793481328a3732bd899afb"
+      }
+    },
+    {
+      "id": "bitou",
+      "kind": "spot",
+      "title": "鼻頭角步道",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_A15011300H_000021"
+      ],
+      "caption": "鼻頭角步道芒花花況",
+      "author": "交通部觀光署東北角及宜蘭海岸國家風景區管理處",
+      "publisher": "交通部觀光署東北角及宜蘭海岸國家風景區管理處",
+      "license": "政府資料開放授權條款第 1 版（完全授權）",
+      "licenseUrl": "https://data.gov.tw/licenses",
+      "sourcePage": "https://media.taiwan.net.tw/zh-tw/portal/media/collection/3113459_ph_20261123",
+      "method": "tourism-full",
+      "rightsEvidence": "原始素材頁顯示「完全授權」，製作日期 2026/11/23，並列示拍攝者及製作單位。",
+      "matchEvidence": "檔案頁明列鼻頭角步道芒花花況，對應新北市瑞芳區同名步道。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/bitou-943b3e8855a7-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "943b3e8855a7cd7b69d09cd7b4e9282a55afd5cc6abafccc2fa1ddf0bf1562a1"
+      },
+      "large": {
+        "path": "assets/photos/bitou-fb920f0d3bf9-960.jpg",
+        "width": 800,
+        "height": 600,
+        "sha256": "fb920f0d3bf9e285c1d8384e41df800672b8101c86c1184e1d6d03c93dfff57d"
+      }
+    },
+    {
+      "id": "caoling",
+      "kind": "event",
+      "title": "2026草嶺古道芒花季",
+      "city": "新北市",
+      "refs": [
+        "national-event:Event_382000000A_004080",
+        "national-event:Event_A15010000H_081661"
+      ],
+      "caption": "2026草嶺古道芒花季活動照",
+      "author": "交通部觀光署東北角及宜蘭海岸國家風景區管理處",
+      "publisher": "交通部觀光署東北角及宜蘭海岸國家風景區管理處",
+      "license": "政府資料開放授權條款第 1 版（完全授權）",
+      "licenseUrl": "https://data.gov.tw/licenses",
+      "sourcePage": "https://media.taiwan.net.tw/zh-tw/portal/media/collection/3113460_ph_20261123",
+      "method": "tourism-full",
+      "rightsEvidence": "原始素材頁顯示「完全授權」，製作日期 2026/10/21，並列示拍攝者及製作單位。",
+      "matchEvidence": "檔案頁明列 2026 草嶺古道芒花季活動照，製作單位亦為本屆活動主辦單位。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/caoling-fd0a84c2bd4c-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "fd0a84c2bd4ca7f0801a9f177cacdb05c4e5283346da9ba46fd157614f657aa5"
+      },
+      "large": {
+        "path": "assets/photos/caoling-252a8296e576-960.jpg",
+        "width": 800,
+        "height": 600,
+        "sha256": "252a8296e576f7f026d3e7455ef2b2def7383f30f9db4e83d2823a0f394c850b"
+      }
+    },
+    {
+      "id": "chenghuang",
+      "kind": "spot",
+      "title": "新竹都城隍廟",
+      "city": "新竹市",
+      "refs": [
+        "national-spot:Attraction_376580000A_000030"
+      ],
+      "caption": "新竹都城隍廟",
+      "author": "Outlookxp",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:COVID-19%E6%9C%9F%E9%96%93%E7%9A%84%E6%96%B0%E7%AB%B9%E9%83%BD%E5%9F%8E%E9%9A%8D%E5%BB%9F.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案標題與廟體相符，檔案 GPS 與景點座標相距約 290 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/chenghuang-faaa0e1089a3-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "faaa0e1089a35254ec9d24a1e4b083cd1f0e6e4d5b127a9f7a2dc2f8e09d118f"
+      },
+      "large": {
+        "path": "assets/photos/chenghuang-c91b28a95045-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "c91b28a9504528a5cb27e3546bccdb780ea474583e1148b0c182654531aa9abb"
+      }
+    },
+    {
+      "id": "chiang",
+      "kind": "spot",
+      "title": "國立中正紀念堂",
+      "city": "臺北市",
+      "refs": [
+        "national-spot:Attraction_379000000A_000023"
+      ],
+      "caption": "國立中正紀念堂正面",
+      "author": "Mrmarkertw",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2022%E5%B9%B4%E7%9A%84%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 指明紀念堂正面，同名地理條目與景點座標相距約 360 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/chiang-7259133f865d-480.jpg",
+        "width": 480,
+        "height": 293,
+        "sha256": "7259133f865dfa58d27fce559e36e7a49304114344c86d31b1a046d2c1199f96"
+      },
+      "large": {
+        "path": "assets/photos/chiang-54ced9e6cbf2-960.jpg",
+        "width": 960,
+        "height": 585,
+        "sha256": "54ced9e6cbf2ebe21b5d422f6007bbe86ca42a6cc9a3a79dcc6f93d72064f8a5"
+      }
+    },
+    {
+      "id": "chuwei",
+      "kind": "spot",
+      "title": "竹圍漁港",
+      "city": "桃園市",
+      "refs": [
+        "national-spot:Attraction_376430000A_000188",
+        "taoyuan-spot:188"
+      ],
+      "caption": "竹圍漁港休閒碼頭",
+      "author": "Mnb at Chinese Wikipedia",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Chuwei_port.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "作者標示竹圍漁港休閒碼頭，檔案 GPS 與景點座標相距約 130 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/chuwei-98bef64c36fa-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "98bef64c36fa36148c87181505b06b9cc48cf9ab19becfe674c842988754d7ef"
+      },
+      "large": {
+        "path": "assets/photos/chuwei-85d2f9895285-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "85d2f9895285eef68e5c88b7e7965c6cf1122a5037dd99e4257cd51ac69f622c"
+      }
+    },
+    {
+      "id": "daxi",
+      "kind": "spot",
+      "title": "大溪老街",
+      "city": "桃園市",
+      "refs": [
+        "national-spot:Attraction_376430000A_000414",
+        "taoyuan-spot:414"
+      ],
+      "caption": "桃園大溪老街和平路街景",
+      "author": "鐵路Railway",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:20260215_Daxi_Old_Street_01.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁明列作者與 Creative Commons 授權。",
+      "matchEvidence": "原始頁指明大溪老街，街景與大溪老街和平路相符。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/daxi-399ce3dbc732-480.jpg",
+        "width": 480,
+        "height": 270,
+        "sha256": "399ce3dbc73292df2a795ecb397136f2dc9679134ad8f23b9306efccf96b2c7b"
+      },
+      "large": {
+        "path": "assets/photos/daxi-4f8d410accd1-960.jpg",
+        "width": 960,
+        "height": 540,
+        "sha256": "4f8d410accd11060a183635b0a6ea98dd56d54c90b66e17a1d41e6b69cb3670e"
+      }
+    },
+    {
+      "id": "fisher-wharf",
+      "kind": "spot",
+      "title": "淡水漁人碼頭(淡二漁港)",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109659"
+      ],
+      "caption": "淡水漁人碼頭停泊漁船",
+      "author": "MiNe",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tamsui_Fisherman%27s_Wharf_2012.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 內文指明拍攝漁人碼頭與漁船，檔案 GPS 與碼頭座標相距約 70 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/fisher-wharf-2b914e3e4e5f-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "2b914e3e4e5fd555b38e0c926281071d50ab5bd61e0ea363691c568102b23301"
+      },
+      "large": {
+        "path": "assets/photos/fisher-wharf-c68cffd522e9-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "c68cffd522e9683c96b62c088b50788f7c5c550d8d4a77fcff74d30a57bc1646"
+      }
+    },
+    {
+      "id": "fivefalls",
+      "kind": "spot",
+      "title": "五峰旗風景區",
+      "city": "宜蘭縣",
+      "refs": [
+        "national-spot:Attraction_376420000A_000085"
+      ],
+      "caption": "五峰旗風景區中層瀑布",
+      "author": "Pipi",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Wufongci_falls_middle.JPG",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 指明五峰旗瀑布中層，拍攝點與景區座標相距約 250 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/fivefalls-6bbb04c79ad3-480.jpg",
+        "width": 480,
+        "height": 640,
+        "sha256": "6bbb04c79ad3290f5930723fd138f71137eb1c6adf65e8f66dbeea63b590811a"
+      },
+      "large": {
+        "path": "assets/photos/fivefalls-2eed42e962a5-960.jpg",
+        "width": 637,
+        "height": 850,
+        "sha256": "2eed42e962a518c867e1a3d288d9d5a9b868eb4de392d51e58123179c48daa23"
+      }
+    },
+    {
+      "id": "fort",
+      "kind": "spot",
+      "title": "紅毛城園區(新北市立淡水古蹟博物館)",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109672"
+      ],
+      "caption": "淡水紅毛城",
+      "author": "Husky221",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E6%97%97%E9%A3%84%E6%8F%9A%E7%B4%85%E6%AF%9B%E5%9F%8E.JPG",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 列為指定古蹟紅毛城，同名地理條目與景點座標一致。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/fort-0ab2db010030-480.jpg",
+        "width": 480,
+        "height": 720,
+        "sha256": "0ab2db010030647dadb9c8a25f376dbea0660d3811c804df6c41775693181fb7"
+      },
+      "large": {
+        "path": "assets/photos/fort-7a5b90e2ee35-960.jpg",
+        "width": 567,
+        "height": 850,
+        "sha256": "7a5b90e2ee35accd78d2ed1209ab94e4e2913bde4a88e34d7c392d65413353af"
+      }
+    },
+    {
+      "id": "hsinchu-park",
+      "kind": "spot",
+      "title": "新竹公園",
+      "city": "新竹市",
+      "refs": [
+        "national-spot:Attraction_376580000A_000020"
+      ],
+      "caption": "新竹公園",
+      "author": "Taiwania_Justo",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Hsinchu_Park_20180930.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 指明整修後的新竹公園，檔案 GPS 與景點座標相距約 130 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/hsinchu-park-fed2c2345ddd-480.jpg",
+        "width": 480,
+        "height": 240,
+        "sha256": "fed2c2345ddd4b976a194204a77f52c7ecce72bd71f775920e205456f64de5cb"
+      },
+      "large": {
+        "path": "assets/photos/hsinchu-park-70c7eee7271d-960.jpg",
+        "width": 960,
+        "height": 480,
+        "sha256": "70c7eee7271d992445cb5f3860447b22eaad9b0aa9978142f47122fe593839cc"
+      }
+    },
+    {
+      "id": "jiufen",
+      "kind": "spot",
+      "title": "九份老街",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109990"
+      ],
+      "caption": "九份老街",
+      "author": "Nico Kaiser",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2019-09-20_Jiufen_Old_Street.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案標題與市場實景相符，檔案 GPS 與景點座標相距約 90 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/jiufen-46e99559461d-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "46e99559461defbc54a0c4cb510d77b326034097e305c4ba51ff49f785b7109c"
+      },
+      "large": {
+        "path": "assets/photos/jiufen-184cd69a8699-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "184cd69a869944f138d2a56465069537d43d7097123fd81d0cbcb215c5076d49"
+      }
+    },
+    {
+      "id": "lanyang",
+      "kind": "spot",
+      "title": "蘭陽博物館",
+      "city": "宜蘭縣",
+      "refs": [
+        "national-spot:Attraction_376420000A_000321"
+      ],
+      "caption": "宜蘭蘭陽博物館外觀",
+      "author": "朱智青",
+      "publisher": "交通部觀光署東北角及宜蘭海岸國家風景區管理處",
+      "license": "政府資料開放授權條款第 1 版（完全授權）",
+      "licenseUrl": "https://data.gov.tw/licenses",
+      "sourcePage": "https://media.taiwan.net.tw/zh-tw/portal/media/collection/49518_ph_20251021",
+      "method": "tourism-full",
+      "rightsEvidence": "原始素材頁顯示「完全授權」，製作日期 2023/02/02，並列示拍攝者及製作單位。",
+      "matchEvidence": "官方檔案頁明列蘭陽博物館，畫面為頭城同名場館。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/lanyang-8dc309dc821b-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "8dc309dc821bb29d0d4499961efd48d0ab42bf1f234864913a279463902c469d"
+      },
+      "large": {
+        "path": "assets/photos/lanyang-e0e3368fab80-960.jpg",
+        "width": 800,
+        "height": 600,
+        "sha256": "e0e3368fab804727c63597c248bff42afb58d6d89ae328953f26d7afb8bbbf3d"
+      }
+    },
+    {
+      "id": "luodong",
+      "kind": "spot",
+      "title": "羅東林業文化園區",
+      "city": "宜蘭縣",
+      "refs": [
+        "national-spot:Attraction_345040000G_100031"
+      ],
+      "caption": "羅東林業文化園區松羅埤",
+      "author": "Outlookxp",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E7%BE%85%E6%9D%B1%E6%9E%97%E6%A5%AD%E6%96%87%E5%8C%96%E5%9C%92%E5%8D%80%E7%9A%84%E6%9D%BE%E7%BE%85%E5%9F%A4.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 指明園區內的松羅埤，同名園區地理條目與景點座標相距約 120 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/luodong-15a3a44e61f3-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "15a3a44e61f3460a91b00650bdcd7b497299b64d51f03fd095353cbdbc688e91"
+      },
+      "large": {
+        "path": "assets/photos/luodong-34a825cc18f8-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "34a825cc18f877a10cdfa8f6feb76e94558593946ca80d55f3fbdb0aba143d74"
+      }
+    },
+    {
+      "id": "marine",
+      "kind": "spot",
+      "title": "國立海洋科技博物館",
+      "city": "基隆市",
+      "refs": [
+        "national-spot:Attraction_A15011000H_000157"
+      ],
+      "caption": "基隆國立海洋科技博物館",
+      "author": "lienyuan lee",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E5%9F%BA%E9%9A%86%E6%B5%B7%E7%A7%91%E9%A4%A8_Keelung_Marine_Science_and_Technology_Museum_-_panoramio.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案及畫面均為海科館，拍攝點與場館資料座標相距約 410 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/marine-b759521da24d-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "b759521da24d1d90248ec79a1ce38da9cb5575fe81d704a0e268e763223cbe70"
+      },
+      "large": {
+        "path": "assets/photos/marine-efeb37acb1b2-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "efeb37acb1b2fff6a7ca1e74c96062f256fe0b9dd15fc0ab63d02b90ea0eb952"
+      }
+    },
+    {
+      "id": "ntm",
+      "kind": "spot",
+      "title": "國立臺灣博物館",
+      "city": "臺北市",
+      "refs": [
+        "national-spot:Attraction_379000000A_000022"
+      ],
+      "caption": "國立臺灣博物館正門",
+      "author": "Adece033090",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%AD%A3%E9%96%80.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案指明國立臺灣博物館正門，與臺北市中正區館本部建築相符。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/ntm-8d4ee657de70-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "8d4ee657de705c902283370d677f6da804919d9397a349f77c7a2fb67ed8c9e4"
+      },
+      "large": {
+        "path": "assets/photos/ntm-b5ac1ff26aa0-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "b5ac1ff26aa0f000d28423a72587041b3712faf1b9e3974e8a2e9f7a48af5da6"
+      }
+    },
+    {
+      "id": "sanxia",
+      "kind": "spot",
+      "title": "三峽老街",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109664"
+      ],
+      "caption": "三峽老街染坊街景",
+      "author": "寺人孟子",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%B3%BD%E8%80%81%E8%A1%97%E6%88%90%E5%92%8C%E6%9F%93%E5%9D%8A%E3%80%81%E6%9E%97%E6%A6%AE%E7%A5%A5%E6%9F%93%E5%9D%8A%E8%88%87%E8%80%81%E5%85%83%E5%90%89%E9%99%84%E8%BF%91_20190730.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案明列三峽老街與街上商號，畫面為該街區騎樓與立面。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/sanxia-7610b951a631-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "7610b951a6311180138b0a547c537eddaf356e3479d58cd83e887bd0e514c2de"
+      },
+      "large": {
+        "path": "assets/photos/sanxia-6e2c68862e7b-960.jpg",
+        "width": 960,
+        "height": 721,
+        "sha256": "6e2c68862e7b10db7d363d918ef2b6b1bc27bcefc325ea98ea30ad23ad4350a9"
+      }
+    },
+    {
+      "id": "shifen",
+      "kind": "spot",
+      "title": "十分瀑布公園",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109612"
+      ],
+      "caption": "十分瀑布公園內的十分瀑布",
+      "author": "YangChen(TW)",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shifen_Waterfall_with_beautiful_emerald_water.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 明列十分瀑布，景點與同名地理條目座標相距不到 5 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/shifen-f0bee9f62881-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "f0bee9f62881bafa23e5a7ff8ec6d4e77b5d4de61e9a3c1d45e178c013f3a452"
+      },
+      "large": {
+        "path": "assets/photos/shifen-e7e284ab35c1-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "e7e284ab35c1ad6e8a62185e4fb25c70e35f335a68aa1cf46b64d0cdb2910f85"
+      }
+    },
+    {
+      "id": "shimen",
+      "kind": "spot",
+      "title": "石門水庫",
+      "city": "桃園市",
+      "refs": [
+        "national-spot:Attraction_376430000A_000351",
+        "taoyuan-spot:351"
+      ],
+      "caption": "桃園石門水庫大壩",
+      "author": "lienyuan lee",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Shimen_Reservoir_Dam_%E7%9F%B3%E9%96%80%E6%B0%B4%E5%BA%AB%E5%A4%A7%E5%A3%A9_-_panoramio.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁明列作者與 Creative Commons 授權。",
+      "matchEvidence": "原始頁指明石門水庫大壩，與石門水庫景點及地標相符。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/shimen-a00d4ee961a7-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "a00d4ee961a76c4a9d0dcfb6768dbb7463e390fdd98871f60a73779440cfd6af"
+      },
+      "large": {
+        "path": "assets/photos/shimen-c0ded6809c13-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "c0ded6809c13262dee03886551d14c4e8fc26d68924920cfe7522e0d513abe38"
+      }
+    },
+    {
+      "id": "shrine",
+      "kind": "spot",
+      "title": "桃園忠烈祠暨神社文化園區",
+      "city": "桃園市",
+      "refs": [
+        "national-spot:Attraction_376430000A_000012",
+        "taoyuan-spot:12"
+      ],
+      "caption": "桃園忠烈祠暨神社文化園區拜殿",
+      "author": "Outlookxp",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E6%A1%83%E5%9C%92%E7%A5%9E%E7%A4%BE%E6%8B%9C%E6%AE%BF.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案標示桃園神社拜殿，拍攝點與公開園區座標相距約 20 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/shrine-9a157fd97607-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "9a157fd976076cde7eae77505b13e3a236f354d3fdc0232582f99bf402ba41f7"
+      },
+      "large": {
+        "path": "assets/photos/shrine-d80f6767b055-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "d80f6767b0554cd69cfa66dbce96767c11046fd6f7c3b586e8a33a362eeb4e46"
+      }
+    },
+    {
+      "id": "toucheng",
+      "kind": "spot",
+      "title": "頭城老街",
+      "city": "宜蘭縣",
+      "refs": [
+        "national-spot:Attraction_376420000A_000234"
+      ],
+      "caption": "宜蘭頭城老街",
+      "author": "Yuyu.z.lin",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:%E5%AE%9C%E8%98%AD%E9%A0%AD%E5%9F%8E%E8%80%81%E8%A1%97.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "原始頁標示頭城老街，檔案 GPS 與景點座標相距約 100 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/toucheng-009f68b38887-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "009f68b388873170332b87e389bc082efa86e09cf5995928dd43dff5ed0fadb0"
+      },
+      "large": {
+        "path": "assets/photos/toucheng-699740cce666-960.jpg",
+        "width": 960,
+        "height": 720,
+        "sha256": "699740cce66687e132ccb28d51bfc38b2212ff02264ff9a176e385ac55af4df5"
+      }
+    },
+    {
+      "id": "yehliu",
+      "kind": "spot",
+      "title": "野柳地質公園",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_A15011000H_000040"
+      ],
+      "caption": "野柳地質公園俏皮公主",
+      "author": "尖端攝影綜藝有限公司",
+      "publisher": "交通部觀光署",
+      "license": "政府資料開放授權條款第 1 版（完全授權）",
+      "licenseUrl": "https://data.gov.tw/licenses",
+      "sourcePage": "https://media.taiwan.net.tw/zh-tw/portal/media/collection/38525_ph_20220913",
+      "method": "tourism-full",
+      "rightsEvidence": "原始素材頁顯示「完全授權」，製作日期 2021/07/19，並列示拍攝者及製作單位。",
+      "matchEvidence": "檔案頁明列野柳地質公園俏皮公主，對應新北市萬里區同名園區。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/yehliu-161af60586ac-480.jpg",
+        "width": 480,
+        "height": 360,
+        "sha256": "161af60586ac259dec9ef8db9ba0c1dc3fe2e6baca33927bb3a146a0023b3593"
+      },
+      "large": {
+        "path": "assets/photos/yehliu-ae788211b3f4-960.jpg",
+        "width": 800,
+        "height": 600,
+        "sha256": "ae788211b3f4a8bb1d152cc2d7ca2bf6c4df4237e6ea87303c25dc1ad2428c14"
+      }
+    },
+    {
+      "id": "yinge",
+      "kind": "spot",
+      "title": "新北市立鶯歌陶瓷博物館",
+      "city": "新北市",
+      "refs": [
+        "national-spot:Attraction_382000000A_109616"
+      ],
+      "caption": "新北市立鶯歌陶瓷博物館",
+      "author": "Allervous",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Yingge_Ceramics_Museum_(20250129131743).jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "Commons 標示鶯歌區文化路 200 號，與官方地址相符，畫面為場館外觀。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/yinge-56fdcf938051-480.jpg",
+        "width": 480,
+        "height": 361,
+        "sha256": "56fdcf93805153ff64214b1b91260223972647473992a9bfc9c0a0b494abf128"
+      },
+      "large": {
+        "path": "assets/photos/yinge-e18e13413a39-960.jpg",
+        "width": 960,
+        "height": 723,
+        "sha256": "e18e13413a39aa21758f0884708957d8c0c778c2760a42ec9af250cfa3c2c51a"
+      }
+    },
+    {
+      "id": "zhengbin",
+      "kind": "spot",
+      "title": "正濱漁港色彩屋",
+      "city": "基隆市",
+      "refs": [
+        "national-spot:Attraction_376570000A_000008"
+      ],
+      "caption": "基隆正濱漁港色彩屋",
+      "author": "Taiwankengo",
+      "publisher": "Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:2020_Zhengbin_Fishing_Port.jpg",
+      "method": "commons",
+      "rightsEvidence": "原始檔案頁與 Wikimedia imageinfo 授權資料相符，未標示額外限制。",
+      "matchEvidence": "檔案列正濱漁港，畫面可見成排色彩屋。漁港地理條目與景點座標相距約 290 公尺。",
+      "transformation": "縮放並重新編碼為 JPEG，卡片採比例顯示。",
+      "verifiedDate": "2026-11-28",
+      "thumb": {
+        "path": "assets/photos/zhengbin-cb46ab699438-480.jpg",
+        "width": 480,
+        "height": 320,
+        "sha256": "cb46ab699438d5e59869de9df6a3a9c14c25765b6c2e8b070b7506028d5ee6c3"
+      },
+      "large": {
+        "path": "assets/photos/zhengbin-ab5e7c991dd5-960.jpg",
+        "width": 960,
+        "height": 640,
+        "sha256": "ab5e7c991dd57b3d0232e212f1733e42560be0db7f46666913f6f7b2fcfd1602"
+      }
+    }
+  ]
+}

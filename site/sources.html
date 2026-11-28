@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>資料與照片授權｜週末去哪裡</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=1.0.1">
+  <script src="./sources.js?v=1.0.1" type="module"></script>
 </head>
 <body>
   <main class="shell">
@@ -22,12 +23,11 @@
       <p>資料依<a href="https://data.gov.tw/licenses">政府資料開放授權條款第 1 版</a>取得並加值，含欄位整理、篩選、去重與分類。首頁「官方資料」列出各來源的實際取得時間。活動場次與景點開放情形以原機關公告為準。</p>
     </section>
     <section class="shelf" id="photos">
-      <h2>景點照片</h2>
-      <ul>
-        <li><a href="https://commons.wikimedia.org/wiki/File:20260215_Daxi_Old_Street_01.jpg">桃園大溪老街</a>，鐵路Railway，<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。</li>
-        <li><a href="https://commons.wikimedia.org/wiki/File:Shimen_Reservoir_Dam_%E7%9F%B3%E9%96%80%E6%B0%B4%E5%BA%AB%E5%A4%A7%E5%A3%A9_-_panoramio.jpg">石門水庫大壩</a>，lienyuan lee，<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。</li>
-      </ul>
-      <p>本頁照片已縮小及移除檔案中繼資料。影像維持各自原授權。沒有確認可公開使用的景點或活動照片會顯示空白照片區。</p>
+      <h2>圖片授權清冊</h2>
+      <p>照片已縮小並移除檔案中繼資料。原授權適用於本站發布的縮圖。活動照片依屆次配對。</p>
+      <p id="photo-list-status" role="status">正在讀取圖片授權</p>
+      <ul class="license-list" id="photo-list"></ul>
+      <p><a href="./photo-registry.json">下載圖片授權清冊 JSON</a></p>
     </section>
   </main>
 </body>

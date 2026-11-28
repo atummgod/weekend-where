@@ -7,19 +7,21 @@ import re
 import sys
 
 from build import REJECT, ROOT, SEED, SOURCES, read_state
+from photos import REGISTRY, picture_for, verified_photos
 
 EXPECTED = {
     "index.html", "app.js", "logic.js", "style.css", "sources.html",
-    "assets/apple-touch-icon.png", "assets/daxi.jpg", "assets/shimen.jpg",
+    "assets/apple-touch-icon.png", REGISTRY, "sources.js", "photos-sw.js",
     "data/catalog.json", "data/state.json", "data/status.json",
 }
 PRIVATE_DATA_MARKERS = re.compile(r"(?i)(?:MASTER_CONTEXT\.md|KM AI OS|保存本機快取|/api/refresh|read:org|gho_[A-Za-z0-9]{20,})")
 
 
 def validate(site):
+    photos, variants = verified_photos(site)
     files = {file.relative_to(site).as_posix() for file in site.rglob("*") if file.is_file()}
-    if files != EXPECTED:
-        raise ValueError("unexpected files: " + ", ".join(sorted(files ^ EXPECTED)))
+    if files != EXPECTED | variants:
+        raise ValueError("unexpected files: " + ", ".join(sorted(files ^ (EXPECTED | variants))))
     for name in files:
         file = site / name
         if file.is_symlink():
@@ -37,11 +39,13 @@ def validate(site):
         read_state(gzip.decompress(SEED.read_bytes()))
     catalog = json.loads((site / "data/catalog.json").read_bytes())
     status = json.loads((site / "data/status.json").read_bytes())
-    assert status == {key: catalog[key] for key in ("updatedAt", "sources")}
+    assert status == {key: catalog[key] for key in ("updatedAt", "mediaRevision", "sources")}
     refs = {(key, item["sources"][0]["id"]) for key in SOURCES for item in payload[key]["records"]}
     actual = {(ref["source"], ref["id"]) for row in catalog["records"] for ref in row["sources"]}
     assert refs == actual and len(catalog["records"]) < len(actual)
-    assert all(not row["pictures"] and "description" not in row for row in catalog["records"])
+    assert all(row["pictures"] == picture_for(row, photos) and "description" not in row
+               for row in catalog["records"])
+    assert all(not row["pictures"] for feed in payload.values() for row in feed["records"])
     assert all(s["success"] == payload[s["id"]]["success"] for s in status["sources"])
     print(f"Public release verified: {len(files)} files, {len(actual)} official IDs, {len(catalog['records'])} records.")
 

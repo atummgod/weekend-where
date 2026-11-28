@@ -12,6 +12,7 @@ export const SOURCE_NAMES = {
   "taoyuan-event": "桃園市政府觀光旅遊局・行事曆",
   "taoyuan-spot": "桃園市政府觀光旅遊局・熱門景點",
 };
+const PHOTO_FILE = /^assets\/photos\/[a-z0-9-]+-[a-f0-9]{12}-(480|960)\.jpg$/;
 const DAY = 86400000;
 const TAIWAN_OFFSET = 8 * 3600000;
 const INVALID_EVENTS = new Set(["EventCancelled", "EventPostponed", "Pending"]);
@@ -38,11 +39,12 @@ export function distance(origin, coords) {
 }
 
 export function matches(item, filters, km) {
-  const { region, category, radius, search } = filters;
+  const { region, category, radius, search, withPhotos } = filters;
   const cities = item.cities ?? [];
   const inRegion = region === "north" ? cities.some(city => NORTH.has(city)) : cities.includes(region);
   const normalize = value => value.normalize("NFKC").toLowerCase().replaceAll("台", "臺");
   return (region === "all" || inRegion) && (!category || item.categories.includes(category))
+    && (!withPhotos || !!item.pictures[0])
     && (radius === "any" || (km !== null && km <= Number(radius)))
     && (!search || normalize([item.name, item.address, item.city, item.district, ...cities].join(" ")).includes(normalize(search)));
 }
@@ -63,6 +65,28 @@ export function mapURL(item) {
 
 export function itemKeys(item) {
   return item.sources.map(({ source, id }) => source + ":" + id);
+}
+
+export function photoURL(variant) {
+  if (!variant || typeof variant.path !== "string" || !PHOTO_FILE.test(variant.path)) return null;
+  return new URL("./" + variant.path, import.meta.url).href;
+}
+
+export function checkedPhoto(photo) {
+  if (!photo || !photoURL(photo.thumb) || !photoURL(photo.large)) return null;
+  for (const variant of [photo.thumb, photo.large]) {
+    if (![variant.width, variant.height].every(value => Number.isInteger(value) && value >= 140 && value <= 960)) return null;
+  }
+  const { id, caption, author, publisher, license, thumb, large } = photo;
+  if (![id, caption, author, publisher, license].every(value => typeof value === "string" && value && value.length <= 300)) return null;
+  const sourcePage = safeURL(photo.sourcePage);
+  const licenseUrl = safeURL(photo.licenseUrl);
+  if (!sourcePage || !licenseUrl || new URL(sourcePage).protocol !== "https:"
+    || new URL(licenseUrl).protocol !== "https:") return null;
+  if (!["media.taiwan.net.tw", "commons.wikimedia.org"].includes(new URL(sourcePage).hostname)
+    || !["data.gov.tw", "creativecommons.org"].includes(new URL(licenseUrl).hostname)) return null;
+  const variant = ({ path, width, height }) => ({ path, width, height });
+  return { id, caption, author, publisher, license, sourcePage, licenseUrl, thumb: variant(thumb), large: variant(large) };
 }
 
 const timestamp = value => typeof value === "string" && value.length < 45 && Number.isFinite(Date.parse(value));
@@ -97,8 +121,7 @@ function validatedItem(item) {
   });
   const aliases = itemKeys({ sources });
   if (!aliases.includes(item.key)) throw new Error("收藏識別碼與來源不一致");
-  const pic = item.pictures?.[0];
-  const picture = safeURL(pic?.url);
+  const picture = checkedPhoto(item.pictures?.[0]);
   const coords = item.coords;
   return {
     key: item.key, kind: item.kind, name: item.name, sources,
@@ -107,8 +130,7 @@ function validatedItem(item) {
     address: optionalText(item.address), url: safeURL(item.url),
     coords: Array.isArray(coords) && coords.length === 2 && coords.every(Number.isFinite)
       && Math.abs(coords[0]) <= 90 && Math.abs(coords[1]) <= 180 ? coords : null,
-    pictures: picture && validSource(pic.source) ? [{ url: picture, source: pic.source,
-      caption: optionalText(pic.caption), credit: optionalText(pic.credit) }] : [],
+    pictures: picture ? [picture] : [],
     fee: optionalText(item.fee), parking: optionalText(item.parking), hours: optionalText(item.hours),
     start: timestamp(item.start) ? item.start : null, end: timestamp(item.end) ? item.end : null,
     status: optionalText(item.status, 60) ?? (Number.isInteger(item.status) ? item.status : null),

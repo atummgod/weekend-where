@@ -1,16 +1,12 @@
-import { CITIES, DEFAULT_ORIGIN, SOURCE_NAMES, compact, distance, emptyLibrary, inWeekend,
-  itemKeys, mapURL, matches, mergeLibraries, safeURL, sameEntry, validOrigin, validateLibrary,
-  weekend } from "./logic.js";
+import { CITIES, DEFAULT_ORIGIN, SOURCE_NAMES, checkedPhoto, compact, distance, emptyLibrary, inWeekend,
+  itemKeys, mapURL, matches, mergeLibraries, photoURL, safeURL, sameEntry, validOrigin, validateLibrary,
+  weekend } from "./logic.js?v=1.0.1";
 
 const $ = id => document.getElementById(id);
 const SAVE_KEY = "weekend-where.pages.library.v1";
 const PAGE = 6;
 const LIMIT = 4 * 1024 * 1024;
 const AGE_LIMIT = 28 * 3600000;
-const PHOTOS = {
-  "taoyuan-spot:414": { file: "daxi.jpg", credit: "鐵路Railway · CC BY-SA 4.0" },
-  "taoyuan-spot:351": { file: "shimen.jpg", credit: "lienyuan lee · CC BY 3.0" },
-};
 const unknown = "未知";
 const format = options => new Intl.DateTimeFormat("zh-TW", { timeZone: "Asia/Taipei", ...options });
 const shortDate = format({ month: "numeric", day: "numeric" });
@@ -149,41 +145,35 @@ function collectionAction(item, field) {
 }
 
 function photo(item, detailed = false) {
-  const figure = node("figure", "photo" + (detailed ? " detail-photo" : ""));
-  const pics = item.pictures.filter(picture =>
-    Object.values(PHOTOS).some(photo => picture.url === asset(photo.file)));
-  const caption = node("figcaption", "", pics.length ? "照片讀取中" : "照片未知");
-  figure.append(caption);
-  if (!pics.length) return figure;
+  const pic = item.pictures[0];
+  if (!pic) return null;
+  const figure = node("figure", detailed ? "detail-photo" : "photo");
   const img = node("img");
   img.loading = detailed ? "eager" : "lazy";
   img.decoding = "async";
-  img.referrerPolicy = "no-referrer";
-  let index = 0;
-  function next() {
-    const pic = pics[index++];
-    if (!pic) {
-      img.remove();
-      caption.textContent = "照片暫時無法載入";
-      return;
-    }
-    img.alt = pic.caption || item.name;
-    img.src = safeURL(pic.url);
-    caption.hidden = false;
+  img.alt = pic.caption;
+  img.addEventListener("error", () => figure.remove(), { once: true });
+  figure.append(img);
+  if (detailed) {
+    const caption = node("figcaption", "meta");
+    const creator = pic.author === pic.publisher ? pic.author : pic.author + " · " + pic.publisher;
+    caption.append(document.createTextNode(pic.caption + " · " + creator + " · "),
+      link(pic.license, pic.licenseUrl), document.createTextNode(" · "), link("圖片原始頁", pic.sourcePage),
+      document.createTextNode(" · 已縮放並轉為 JPEG"));
+    figure.append(caption);
   }
-  img.addEventListener("load", () => {
-    img.hidden = false;
-    caption.hidden = true;
-    if (detailed) {
-      const pic = pics[index - 1];
-      caption.textContent = [pic.caption, pic.credit || SOURCE_NAMES[pic.source]].filter(Boolean).join(" · ");
-      caption.hidden = false;
-    }
-  });
-  img.addEventListener("error", next);
-  figure.prepend(img);
-  next();
+  imageSource(img, pic, detailed ? "(max-width: 640px) calc(100vw - 72px), 565px"
+    : "(max-width: 580px) calc(100vw - 28px), (max-width: 840px) 42vw, 360px");
   return figure;
+}
+
+function imageSource(img, pic, sizes) {
+  img.width = pic.thumb.width;
+  img.height = pic.thumb.height;
+  img.sizes = sizes;
+  img.srcset = photoURL(pic.thumb) + " " + pic.thumb.width + "w"
+    + (pic.large.width > pic.thumb.width ? ", " + photoURL(pic.large) + " " + pic.large.width + "w" : "");
+  img.src = photoURL(pic.thumb);
 }
 
 function distanceText(km) {
@@ -240,7 +230,8 @@ function renderDetail() {
     li.append(link(label, ref.url || sourcePage) || document.createTextNode(label));
     provenance.append(li);
   }
-  $("detail-content").replaceChildren(photo(item, true), title, fields, links);
+  const image = photo(item, true);
+  $("detail-content").replaceChildren(...(image ? [image] : []), title, fields, links);
   if (item.description) $("detail-content").append(node("p", "description", item.description));
   $("detail-content").append(provenance);
 }
@@ -261,7 +252,17 @@ function card(item, type) {
   const detail = action("查看詳情", () => openDetail(item));
   detail.setAttribute("aria-label", "查看詳情 " + item.name);
   actions.append(detail, collectionAction(item, type === "visited" ? "visited" : "saved"));
-  article.append(photo(item), info, actions);
+  const image = photo(item);
+  if (image) {
+    const pic = item.pictures[0];
+    const credit = node("a", "card-credit", "圖片 · " + pic.author);
+    credit.href = "./sources.html#photo-" + pic.id;
+    credit.title = pic.publisher + " · " + pic.license;
+    image.querySelector("img").addEventListener("error", () => credit.remove(), { once: true });
+    info.append(credit);
+    article.append(image);
+  }
+  article.append(info, actions);
   return article;
 }
 
@@ -278,7 +279,7 @@ function render() {
   const range = weekend(current, state.weekend);
   const weekName = state.weekend ? "下週末" : "本週末";
   const filters = { region: $("region").value, category: $("category").value,
-    radius: $("radius").value, search: $("search").value.trim() };
+    radius: $("radius").value, search: $("search").value.trim(), withPhotos: $("with-photos").checked };
   const results = state.records.map(item => ({ item, km: distance(state.personal.origin, item.coords) }))
     .filter(({ item, km }) => matches(item, filters, km));
   const events = results.filter(({ item }) => item.kind === "event" && inWeekend(item, range, current))
@@ -331,21 +332,20 @@ function renderFeed() {
   }));
 }
 
-function asset(file) {
-  return new URL("./assets/" + file, import.meta.url).href;
-}
-
 function hero() {
+  const pic = state.records.find(item => item.pictures[0]?.id === "daxi")?.pictures[0];
+  if (!pic) return;
   const img = $("hero-photo");
-  img.alt = "桃園大溪老街街景";
+  if (img.src === photoURL(pic.thumb)) return;
+  img.alt = pic.caption;
   img.addEventListener("load", () => {
     img.hidden = false;
     $("hero-caption").hidden = false;
-  });
-  const credit = node("a", "", "桃園大溪老街 · 鐵路Railway");
-  credit.href = "./sources.html#photos";
+  }, { once: true });
+  const credit = node("a", "", pic.caption + " · " + pic.author);
+  credit.href = "./sources.html#photo-" + pic.id;
   $("hero-caption").replaceChildren(credit);
-  img.src = asset("daxi.jpg");
+  imageSource(img, pic, "(max-width: 580px) calc(100vw - 28px), 670px");
 }
 
 async function readCatalog() {
@@ -357,6 +357,7 @@ async function readCatalog() {
       if (!response.ok) throw new Error("HTTP " + response.status);
       let feed = await response.json();
       const changed = !state.feed || feed.updatedAt !== state.feed.updatedAt
+        || feed.mediaRevision !== state.feed.mediaRevision
         || feed.sources.some((source, index) => source.success !== state.feed.sources[index]?.success);
       if (changed && !feed.records) {
         const catalog = await fetch("./data/catalog.json", { cache: "no-store" });
@@ -366,12 +367,12 @@ async function readCatalog() {
       state.feed = feed;
       if (changed) {
         state.records = feed.records.map(item => {
-          const picture = itemKeys(item).map(key => PHOTOS[key]).find(Boolean);
-          return { ...item, pictures: picture ? [{ url: asset(picture.file), caption: item.name,
-            credit: picture.credit, source: item.sources[0].source }] : [] };
+          const picture = checkedPhoto(item.pictures?.[0]);
+          return { ...item, pictures: picture ? [picture] : [] };
         });
         state.aliases = new Map(state.records.flatMap(item => itemKeys(item).map(key => [key, item])));
         render();
+        hero();
       }
       renderFeed();
     } catch {
@@ -403,7 +404,7 @@ for (const button of document.querySelectorAll("[data-week], [data-library]")) {
     render();
   });
 }
-for (const id of ["region", "radius", "category", "search"]) {
+for (const id of ["region", "radius", "category", "search", "with-photos"]) {
   $(id).addEventListener(id === "search" ? "input" : "change", () => {
     state.visible.events = state.visible.spots = PAGE;
     render();
@@ -489,5 +490,5 @@ setInterval(() => {
 
 loadPersonal();
 render();
-hero();
 readCatalog();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./photos-sw.js").catch(() => {});
